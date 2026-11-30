@@ -52,8 +52,8 @@ Notes:
   releases them as normal GPIO, so this setting is required for traffic light module 1 and 2 to work.
 - I2C1 on PB8/PB9 is the remapped I2C1 position; selecting PB8 = I2C1_SCL and PB9 = I2C1_SDA
   in the `.ioc` pinout applies the remap automatically.
-- The button input pull configuration (no pull / pull-up) is set after the logic level is
-  measured in hardware test 3.3.
+- All 4 external buttons (`BTN_1..4`) and `USER_BTN` (`PC13`) are confirmed pull-up /
+  active-low (`GPIO_PULLUP`, pressed = `GPIO_PIN_RESET`) in hardware test 3.3.
 - LCD backpack (PCF8574) found at I2C address `0x21` on our board; `lcd_init()` also probes 0x27, 0x3F, 0x20–0x26 and 0x39–0x3E. DHT20 is fixed at `0x38`.
 
 ### Light signal combinations
@@ -158,6 +158,6 @@ AMBER first; TUNING flashes AMBER on both roads. Each value is limited to 1–99
 
 ## Submission
 
-- Report: `report/CO3009_<StudentID1>_<StudentID2>_..._Report.pdf`
+- Report: `CO3009_2453005_2453297_2453052_Report.pdf`
 - Submitted tag: `v1.0-final` (commit hash written on the report cover page)
 - Deadline: 04/12/2026
