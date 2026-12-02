@@ -84,7 +84,7 @@ Core/
 │   └── display.h           lcd screens per mode
 └── Src/                    matching .c files
 docs/                       project page (GitHub Pages)
-report/                     final report PDF
+tests/host/                 PC test with fake HAL (no board needed)
 ```
 
 Layering rule: only the supporting modules (`button`, `traffic_light`, `dht20`, `lcd`,
@@ -121,6 +121,13 @@ XNUCLEO-F103RB board, micro-USB cable.
 > (clock from HSI, 64 MHz). A wrong Debug setting can lock the board after the first flash.
 > Only write code between `/* USER CODE BEGIN */` and `/* USER CODE END */` in generated files,
 > so regenerating from the `.ioc` keeps it.
+
+## Host test (no board)
+
+`tests/host/` builds the application modules on the PC against fake HAL functions and runs a
+scripted test plus 100,000 ticks of random button presses, checking after every GPIO write that
+the two roads are never green together. With gcc installed, run `./tests/host/run.sh`
+(details in `tests/host/README.md`).
 
 ## How to operate
 
