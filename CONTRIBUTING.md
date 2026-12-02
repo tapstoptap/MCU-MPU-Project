@@ -34,4 +34,6 @@ Workflow: branch from `dev` → commit → push → open a pull request into `de
 
 1. Only supporting modules and `main.c` may call `HAL_*` functions.
 2. `fsm_*.c` files use module functions only (`traffic_set`, `isButtonPressed`, `lcd_print`, …).
-3. No `HAL_Delay` after the scheduler is in place — everything runs as a task.
+3. No `HAL_Delay` after the scheduler is in place — everything runs as a task. The only
+   exceptions are the LCD and DHT20 reconnect paths (`lcd_init()`, `dht20_check_and_init()`),
+   which run only after a fault.
