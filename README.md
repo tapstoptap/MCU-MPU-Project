@@ -4,8 +4,9 @@ Course project for **CO3009 Microprocessors – Microcontrollers**, Semester 1, 
 Faculty of Computer Science and Engineering, HCMUT.
 
 A traffic light controller for a two-road intersection running on the XNUCLEO-F103RB board
-(STM32F103RB). All application logic runs on a cooperative O(1) scheduler; no `HAL_Delay`
-is used outside of hardware bring-up code.
+(STM32F103RB). All application logic runs on a cooperative O(1) scheduler. No `HAL_Delay` is
+used in normal operation; it appears only in start-up code and in the LCD and DHT20 reconnect
+paths (about 60 ms and 55 ms, see the report, section 4.2).
 
 Project page: https://tapstoptap.github.io/MCU-MPU-Project/
 
